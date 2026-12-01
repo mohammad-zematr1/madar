@@ -1,0 +1,103 @@
+/* MADAR Design System - Official Colors */
+/*
+  Primary brand colors (must remain unchanged):
+  #64242F - Deep Burgundy (primary identity, deep surfaces, primary emphasis)
+  #B44446 - Muted Red (primary interactive elements, active states, selected states)
+  #FC8F8F - Coral Pink (highlights, glow, progress, decorative accents)
+  #DFD9D8 - Soft Rose Gray (light surfaces, muted text, contrast elements)
+*/
+
+:root {
+  /* Dark Theme */
+  --color-burgundy-deep: #64242F;
+  --color-burgundy-primary: #B44446;
+  --color-burgundy-accent: #FC8F8F;
+  --color-rose-light: #DFD9D8;
+
+  /* Derived colors from the official palette */
+  --color-bg-primary: #0d0a0e; /* Very dark warm base */
+  --color-bg-secondary: #1a161d; /* Dark secondary surfaces */
+  --color-elevated: #241f26; /* Elevated cards/surfaces */
+  --color-widget: #2a262d; /* Widget surfaces */
+  --color-widget-hover: #312d34; /* Widget hover state */
+  --color-border: #4a3d45; /* Borders */
+  --color-border-light: #5a4d55; /* Light borders */
+
+  /* Text colors */
+  --color-text-primary: #f5f0f2; /* Text primary */
+  --color-text-secondary: #a8a0a5; /* Text secondary */
+  --color-text-muted: #6b6070; /* Text muted */
+
+  /* Status colors */
+  --color-primary: var(--color-burgundy-primary);
+  --color-primary-hover: #c4585a; /* Primary hover */
+  --color-accent: var(--color-burgundy-accent); /* Accent */
+  --color-focus: #FC8F8F; /* Focus ring */
+  --color-success: #2a7a44; /* Success */
+  --color-warning: #c47f00; /* Warning */
+  --color-error: #e84141; /* Error */
+  --color-disabled: #6b5e6a; /* Disabled */
+
+  /* Spacing and radius */
+  --spacing-0: 0;
+  --spacing-25: 2px;
+  --spacing-50: 4px;
+  --spacing-75: 8px;
+  --spacing-100: 12px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-700: 64px;
+  --spacing-800: 80px;
+  --spacing-900: 96px;
+
+  --radius-0: 0;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 250ms ease-out;
+  --transition-slow: 350ms ease-out;
+}
+
+/* Light Theme overrides */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg-primary: #fdfdfd;
+    --color-bg-secondary: #f5f0f2;
+    --color-elevated: #ffffff;
+    --color-widget: #faf8fa;
+    --color-widget-hover: #f0eef1;
+    --color-border: #d9d2d8;
+    --color-border-light: #e9e2e5;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #5a545d;
+    --color-text-muted: #8b848e;
+  }
+}
+
+/* Arabic typography and direction */
+[dir="rtl"] {
+  font-family: "Geist", "Amiri", "Traditional Arabic", serif;
+  text-align: right;
+  /* Override for Arabic support */
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
