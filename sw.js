@@ -1,5 +1,5 @@
 /* مدار — Service Worker: يشتغل أوفلاين ويتحدّث لوحده. غيّر رقم النسخة عند كل نشر جديد. */
-const V = 'madar-v5';
+const V = 'madar-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -37,5 +37,16 @@ self.addEventListener('fetch', e => {
         return res;
       })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
+  );
+});
+
+/* فتح التطبيق عند الضغط على إشعار مهمة */
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      for (const c of list) { if ('focus' in c) return c.focus(); }
+      return self.clients.openWindow('./#tasks');
+    })
   );
 });
